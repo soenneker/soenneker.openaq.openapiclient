@@ -323,6 +323,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific provider or multiple providers  with a single provider ID or a comma delimited list of IDs"
@@ -338,6 +340,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -382,6 +386,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific owner by owner ID with a single owner ID or comma delimited list of IDs"
@@ -397,6 +403,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -454,6 +462,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -495,6 +505,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -531,6 +543,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific country or countries by country ID as a single country ID or a comma delimited list of IDs"
@@ -944,6 +958,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific country or countries by country ID as a single country ID or a comma delimited list of IDs"
@@ -1022,6 +1038,7 @@
             "required": true,
             "schema": {
               "title": "Countries Id",
+              "maximum": 2147483647,
               "minimum": 1,
               "type": "integer"
             }
@@ -1122,6 +1139,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific provider or multiple providers  with a single provider ID or a comma delimited list of IDs"
@@ -1137,6 +1156,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -3569,6 +3590,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": ""
@@ -3618,6 +3641,8 @@
                 "array"
               ],
               "items": {
+                "maximum": 2147483647,
+                "minimum": 1,
                 "type": "integer"
               },
               "description": "Limit the results to a specific country or countries by country ID as a single country ID or a comma delimited list of IDs"
@@ -3877,6 +3902,37 @@
               "type": "integer",
               "description": "Paginate through results. e.g. page=1 will return first page of results",
               "default": 1
+            }
+          },
+          {
+            "name": "order_by",
+            "in": "query",
+            "description": "Field by which to order to results.",
+            "schema": {
+              "description": "Field by which to order to results.",
+              "default": "sensorsId",
+              "$ref": "#/components/schemas/ParametersLatestOrderBy"
+            }
+          },
+          {
+            "name": "sort_order",
+            "in": "query",
+            "description": "Sort results ascending or descending. Default ASC",
+            "schema": {
+              "examples": [
+                "sort=desc"
+              ],
+              "title": "Sort Order",
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/SortOrder"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Sort results ascending or descending. Default ASC",
+              "default": "asc"
             }
           },
           {
@@ -5530,6 +5586,28 @@
             {
               "value": "meteorological",
               "name": "Meteorological"
+            }
+          ]
+        }
+      },
+      "ParametersLatestOrderBy": {
+        "title": "ParametersLatestOrderBy",
+        "enum": [
+          "locationsId",
+          "sensorsId"
+        ],
+        "type": "string",
+        "x-ms-enum": {
+          "name": "ParametersLatestOrderBy",
+          "modelAsString": false,
+          "values": [
+            {
+              "value": "locationsId",
+              "name": "LocationsId"
+            },
+            {
+              "value": "sensorsId",
+              "name": "SensorsId"
             }
           ]
         }

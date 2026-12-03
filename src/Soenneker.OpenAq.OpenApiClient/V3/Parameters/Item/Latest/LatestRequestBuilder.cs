@@ -22,7 +22,7 @@ namespace Soenneker.OpenAq.OpenApiClient.V3.Parameters.Item.Latest
         /// </summary>
         /// <param name="pathParameters">Path parameters for the request</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LatestRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v3/parameters/{parametersId}/latest{?datetime_min*,limit*,page*}", pathParameters)
+        public LatestRequestBuilder(Dictionary<string, object> pathParameters, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v3/parameters/{parametersId}/latest{?datetime_min*,limit*,order_by*,page*,sort_order*}", pathParameters)
         {
         }
         /// <summary>
@@ -30,7 +30,7 @@ namespace Soenneker.OpenAq.OpenApiClient.V3.Parameters.Item.Latest
         /// </summary>
         /// <param name="rawUrl">The raw URL to use for the request builder.</param>
         /// <param name="requestAdapter">The request adapter to use to execute the requests.</param>
-        public LatestRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v3/parameters/{parametersId}/latest{?datetime_min*,limit*,page*}", rawUrl)
+        public LatestRequestBuilder(string rawUrl, IRequestAdapter requestAdapter) : base(requestAdapter, "{+baseurl}/v3/parameters/{parametersId}/latest{?datetime_min*,limit*,order_by*,page*,sort_order*}", rawUrl)
         {
         }
         /// <summary>
@@ -105,9 +105,22 @@ namespace Soenneker.OpenAq.OpenApiClient.V3.Parameters.Item.Latest
             /// <summary>Change the number of results returned.        e.g. limit=100 will return up to 100 results</summary>
             [QueryParameter("limit")]
             public int? Limit { get; set; }
+            /// <summary>Field by which to order to results.</summary>
+            [QueryParameter("order_by")]
+            public global::Soenneker.OpenAq.OpenApiClient.Models.ParametersLatestOrderBy? OrderBy { get; set; }
             /// <summary>Paginate through results. e.g. page=1 will return first page of results</summary>
             [QueryParameter("page")]
             public int? Page { get; set; }
+            /// <summary>Sort results ascending or descending. Default ASC</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+            [QueryParameter("sort_order")]
+            public string? SortOrder { get; set; }
+#nullable restore
+#else
+            [QueryParameter("sort_order")]
+            public string SortOrder { get; set; }
+#endif
         }
     }
 }
