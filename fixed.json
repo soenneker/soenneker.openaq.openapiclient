@@ -5905,6 +5905,12 @@
           "type": {
             "title": "Error Type",
             "type": "string"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "$ref": "#/components/schemas/ValidationErrorCtxProperty"
           }
         }
       },
@@ -6239,6 +6245,10 @@
             "type": "integer"
           }
         ]
+      },
+      "ValidationErrorCtxProperty": {
+        "title": "Context",
+        "type": "object"
       }
     },
     "securitySchemes": {
@@ -7423,6 +7433,10 @@
           }
         ]
       }
+    },
+    "ValidationErrorCtx": {
+      "title": "Context",
+      "type": "object"
     },
     "ExamplePayload": {
       "type": "object",
